@@ -577,7 +577,7 @@ SELECT * FROM S3(
 );
 ```
 
-存储库（Storage Vault）和备份仓库（Repository）也使用该属性。如果没有设置，Doris 会使用 EC2 节点的 IAM 角色；该角色没有访问权限时，语句会报错 `Status Code: 403` 或 `is not authorized to perform`。
+存储库（Storage Vault）、备份仓库（Repository）以及数据在 S3 上的外部 Catalog 也使用该属性。如果没有设置，Doris 会使用 EC2 节点的 IAM 角色；该角色没有访问权限时，语句会报错 `Status Code: 403` 或 `is not authorized to perform`，Paimon Catalog 的报错则是 `Could not find a file io implementation for scheme 's3'`。对于已有的 Catalog，可以用 `ALTER CATALOG <name> SET PROPERTIES` 加上该属性。
 
 完整步骤参见[不写密钥访问 S3](../../../install/deploy-on-kubernetes/doris-operator/on-aws.md#s3)。
 

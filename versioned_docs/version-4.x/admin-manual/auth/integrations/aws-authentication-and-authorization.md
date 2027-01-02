@@ -577,7 +577,7 @@ SELECT * FROM S3(
 );
 ```
 
-Storage vaults and repositories take the same property. Without it, Doris uses the IAM role of the EC2 node. If this role has no access to the bucket, the statement fails with `Status Code: 403` or `is not authorized to perform`.
+Storage vaults, repositories, and external catalogs with data on S3 take the same property. Without it, Doris uses the IAM role of the EC2 node. If this role has no access to the bucket, the statement fails with `Status Code: 403` or `is not authorized to perform`. A Paimon catalog fails with `Could not find a file io implementation for scheme 's3'` instead. To add the property to an existing catalog, use `ALTER CATALOG <name> SET PROPERTIES`.
 
 For the complete steps, see [Give Doris access to S3 without keys](../../../install/deploy-on-kubernetes/doris-operator/on-aws.md#s3).
 
